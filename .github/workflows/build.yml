@@ -2,4 +2,11 @@ on: [push, pull_request, workflow_dispatch]
 
 jobs:
   build:
-    uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@main
+    # Pinned to v0.3.0: config/west.yml builds against awkannan/zmk@develop,
+    # which still uses Zephyr 3.5. ZMK main's workflow added a "ZMK compat"
+    # check that runs `west boards --format "{qualifiers}"`, which crashes on
+    # Zephyr 3.5 (KeyError: 'qualifiers') and fails otherwise-good builds.
+    # Long term: update to current ZMK (Zephyr 4.1+), port boards/arm/* to the
+    # HWMv2 layout (boards/<vendor>/<board>/board.yml with zmk qualifiers),
+    # then move this back to a recent ZMK workflow revision.
+    uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@v0.3.0
